@@ -190,34 +190,34 @@ async function processImage() {
     }
 }
 
-// 移除背景（使用 Remove.bg API）
+// 移除背景（使用本地后端API）
 async function removeBackground(file) {
-    // 方案1: 使用 Remove.bg API（需要API密钥）
-    const API_KEY = 'YOUR_REMOVE_BG_API_KEY'; // 用户需要替换这个
+    try {
+        // 使用本地Flask服务器进行抠图
+        const API_URL = window.location.origin + '/remove-background';
 
-    if (API_KEY === 'YOUR_REMOVE_BG_API_KEY') {
-        // 如果没有API密钥，使用模拟效果
-        return simulateBackgroundRemoval();
+        const formData = new FormData();
+        formData.append('image', file);
+
+        const response = await fetch(API_URL, {
+            method: 'POST',
+            body: formData,
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.error || 'API请求失败');
+        }
+
+        // 将响应转换为blob
+        const blob = await response.blob();
+        return URL.createObjectURL(blob);
+
+    } catch (error) {
+        console.error('抠图失败:', error);
+        // 如果后端服务不可用，提示用户
+        throw new Error('无法连接到服务器，请确保后端服务正在运行 (python server.py)');
     }
-
-    const formData = new FormData();
-    formData.append('image_file', file);
-    formData.append('size', 'auto');
-
-    const response = await fetch('https://api.remove.bg/v1.0/removebg', {
-        method: 'POST',
-        headers: {
-            'X-Api-Key': API_KEY,
-        },
-        body: formData,
-    });
-
-    if (!response.ok) {
-        throw new Error('API请求失败');
-    }
-
-    const blob = await response.blob();
-    return URL.createObjectURL(blob);
 }
 
 // 模拟背景移除效果（当没有API密钥时使用）

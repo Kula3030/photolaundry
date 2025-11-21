@@ -15,13 +15,47 @@
 
 ## 🚀 快速开始
 
-### 本地运行
+### 方法一: 自动启动（推荐）
 
-1. 克隆或下载这个项目
-2. 用浏览器打开 `index.html`
-3. 开始使用！
+**Windows用户:**
+```bash
+双击运行 start.bat
+```
 
-就这么简单！不需要安装任何依赖。
+**Mac/Linux用户:**
+```bash
+./start.sh
+```
+
+脚本会自动：
+- 创建Python虚拟环境
+- 安装所有依赖
+- 启动后端服务器
+
+然后在浏览器访问: `http://localhost:5000/index.html`
+
+### 方法二: 手动启动
+
+1. **安装Python依赖**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **启动后端服务**
+   ```bash
+   python server.py
+   ```
+
+3. **打开浏览器访问**
+   ```
+   http://localhost:5000/index.html
+   ```
+
+### 系统要求
+
+- Python 3.8 或更高版本
+- 至少 2GB 可用内存
+- 现代浏览器（Chrome、Firefox、Safari等）
 
 ### 使用方法
 
@@ -42,37 +76,37 @@
    - 处理完成后可以下载抠好的图片
    - 点击"再洗一张"可以继续处理新图片
 
-## 🔧 配置抠图 API
+## 🔧 技术架构
 
-项目默认使用模拟的抠图效果。如果想要更好的抠图效果，可以配置以下任一API：
+本项目使用**完全免费的开源方案**，无需任何API密钥！
 
-### 方案1: Remove.bg (推荐)
+### 后端服务
 
-1. 访问 [remove.bg](https://www.remove.bg/api) 注册账号
-2. 获取免费的 API Key（每月50次免费）
-3. 在 `script.js` 中找到这一行：
-   ```javascript
-   const API_KEY = 'YOUR_REMOVE_BG_API_KEY';
-   ```
-4. 替换为你的真实 API Key
+- **Flask**: 轻量级Web框架
+- **rembg**: 基于深度学习的背景移除库（使用U²-Net模型）
+- **PIL/Pillow**: 图像处理库
 
-### 方案2: 使用其他抠图API
+### 抠图原理
 
-你也可以替换成其他抠图服务，只需修改 `script.js` 中的 `removeBackground()` 函数。
-
-流行的替代方案：
-- **Clipdrop API**: https://clipdrop.co/apis
-- **PhotoRoom API**: https://www.photoroom.com/api
-- **本地部署**: 使用开源方案如 [rembg](https://github.com/danielgatis/rembg)
+使用最先进的 U²-Net 深度学习模型：
+- 自动识别图片主体
+- 精确分割前景和背景
+- 保留细节（如头发丝）
+- 100%本地处理，保护隐私
 
 ## 📁 项目结构
 
 ```
 photolaundry/
-├── index.html      # 主页面
-├── style.css       # 像素风格样式
-├── script.js       # 交互逻辑和抠图功能
-└── README.md       # 项目说明
+├── index.html          # 前端主页面
+├── style.css           # 像素风格样式
+├── script.js           # 前端交互逻辑
+├── server.py           # Flask后端服务
+├── requirements.txt    # Python依赖列表
+├── start.sh            # Linux/Mac启动脚本
+├── start.bat           # Windows启动脚本
+├── test.html           # 服务器测试页面
+└── README.md           # 项目说明文档
 ```
 
 ## 🎨 自定义
@@ -129,14 +163,20 @@ setTimeout(() => {
 
 ## 🛠️ 技术栈
 
-- **纯原生技术**: HTML5 + CSS3 + Vanilla JavaScript
-- **无框架依赖**: 不需要React、Vue等框架
+### 前端
+- **HTML5 + CSS3 + Vanilla JavaScript**: 纯原生技术，无框架依赖
 - **现代Web API**:
   - File API (文件上传)
-  - Drag and Drop API (拖拽)
-  - Canvas API (图像处理)
-  - Web Audio API (音效)
-  - Fetch API (网络请求)
+  - Drag and Drop API (拖拽交互)
+  - Canvas API (图像预处理)
+  - Web Audio API (音效生成)
+  - Fetch API (与后端通信)
+
+### 后端
+- **Python 3.8+**: 主要编程语言
+- **Flask 3.0**: Web框架
+- **rembg 2.0**: AI抠图引擎（基于U²-Net）
+- **Pillow**: 图像处理库
 
 ## 📱 浏览器支持
 
@@ -166,9 +206,45 @@ MIT License - 随意使用和修改！
 
 - [ ] 添加更多洗衣机主题（科幻风、卡通风等）
 - [ ] 支持批量处理多张图片
-- [ ] 添加更多图片处理选项（压缩、裁剪等）
+- [ ] 添加更多图片处理选项（压缩、裁剪、滤镜等）
 - [ ] PWA支持，可以安装到桌面
-- [ ] 多语言支持
+- [ ] 多语言支持（英文、日文等）
+- [ ] Docker容器化部署
+- [ ] 云端部署教程（Heroku、Vercel等）
+
+## 🔍 故障排除
+
+### 问题：启动时提示找不到模块
+
+**解决方案：**
+```bash
+# 确保在虚拟环境中安装依赖
+pip install -r requirements.txt
+```
+
+### 问题：首次运行很慢
+
+**原因：** rembg需要下载AI模型（约170MB），首次运行时会自动下载。
+
+**解决方案：** 耐心等待，后续使用会很快。
+
+### 问题：处理图片时出错
+
+**可能原因：**
+1. 图片文件太大（建议小于10MB）
+2. 图片格式不支持（支持：JPG、PNG、WebP）
+3. 内存不足
+
+**解决方案：**
+- 压缩图片后重试
+- 确保系统有足够可用内存
+
+### 问题：无法访问网页
+
+**解决方案：**
+1. 确认后端服务已启动
+2. 检查端口5000是否被占用
+3. 尝试访问 `http://127.0.0.1:5000/health` 检查服务状态
 
 ## 📞 联系方式
 
