@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试页面</title>
+</head>
+<body style="font-family: Arial; padding: 40px; text-align: center;">
+    <h1 style="color: #667eea;">✅ 服务器运行正常！</h1>
+    <p style="font-size: 18px;">如果你能看到这个页面，说明服务器工作正常。</p>
+    <hr>
+    <p><a href="index.html" style="font-size: 24px; color: #667eea; text-decoration: none; border: 2px solid #667eea; padding: 10px 20px; border-radius: 5px; display: inline-block;">👉 点击这里访问洗衣机网站</a></p>
+    <hr>
+    <p style="color: #666; margin-top: 30px;">当前时间: <span id="time"></span></p>
+    <script>
+        document.getElementById('time').textContent = new Date().toLocaleString('zh-CN');
+        setInterval(() => {
+            document.getElementById('time').textContent = new Date().toLocaleString('zh-CN');
+        }, 1000);
+    </script>
+</body>
+</html>
