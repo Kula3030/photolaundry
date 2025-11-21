@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧺 像素洗衣机 - 抠图小助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="pixel-header">
+            <h1 class="pixel-title">🧺 像素洗衣机</h1>
+            <p class="pixel-subtitle">把图片丢进去，让它焕然一新！</p>
+        </header>
+
+        <div class="main-content">
+            <!-- 上传区域 -->
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">📸</div>
+                <p class="upload-text">点击上传照片</p>
+                <p class="upload-hint">或者拖拽文件到这里</p>
+                <input type="file" id="fileInput" accept="image/*" hidden>
+            </div>
+
+            <!-- 衣服预览区域 -->
+            <div class="clothes-preview" id="clothesPreview" style="display: none;">
+                <div class="clothes-item" id="clothesItem" draggable="true">
+                    <img id="clothesImage" src="" alt="衣服">
+                    <div class="clothes-hanger">👕</div>
+                </div>
+                <p class="hint-text">拖动衣服到洗衣机里开始清洗！</p>
+            </div>
+
+            <!-- 洗衣机 -->
+            <div class="washing-machine" id="washingMachine">
+                <div class="machine-top">
+                    <div class="control-panel">
+                        <div class="button button-red"></div>
+                        <div class="button button-yellow"></div>
+                        <div class="button button-green"></div>
+                    </div>
+                </div>
+                <div class="machine-body">
+                    <div class="machine-door" id="machineDoor">
+                        <div class="door-window" id="doorWindow">
+                            <div class="water-effect" id="waterEffect"></div>
+                            <img id="washingImage" src="" alt="" style="display: none;">
+                        </div>
+                        <div class="door-handle"></div>
+                    </div>
+                </div>
+                <div class="machine-bottom">
+                    <div class="drawer"></div>
+                </div>
+                <div class="drop-zone-indicator" id="dropIndicator">放这里！</div>
+            </div>
+
+            <!-- 处理状态 -->
+            <div class="processing-status" id="processingStatus" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p id="statusText">正在清洗中...</p>
+            </div>
+
+            <!-- 结果展示 -->
+            <div class="result-area" id="resultArea" style="display: none;">
+                <h2 class="result-title">✨ 清洗完成！</h2>
+                <div class="result-preview">
+                    <img id="resultImage" src="" alt="处理结果">
+                </div>
+                <div class="button-group">
+                    <button class="pixel-button download-button" id="downloadBtn">
+                        💾 下载图片
+                    </button>
+                    <button class="pixel-button restart-button" id="restartBtn">
+                        🔄 再洗一张
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="pixel-footer">
+            <p>Made with 💖 by Pixel Laundry</p>
+        </footer>
+    </div>
+
+    <!-- 音频元素 -->
+    <audio id="washingSound" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAAA=" type="audio/wav">
+    </audio>
+    <audio id="completeSound">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAAA=" type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
